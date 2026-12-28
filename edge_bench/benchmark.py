@@ -8,6 +8,7 @@ import numpy as np
 import onnx
 from onnx import helper, numpy_helper, TensorProto
 import onnxruntime as ort
+from .data import load_images
 
 ort.disable_telemetry_events()
 
@@ -72,12 +73,7 @@ def benchmark(model, inputs, output, provider="CPUExecutionProvider", repeats=30
     if (out / "report.json").exists():
         raise FileExistsError("Choose a fresh output directory")
     t0 = time.perf_counter()
-    with np.load(inputs, allow_pickle=False) as data:
-        raw = data["x"]
-        if raw.dtype != np.float32 or raw.ndim != 4 or not raw.size or not np.isfinite(raw).all():
-            raise ValueError("x must be a nonempty finite float32 NCHW tensor")
-        x = np.ascontiguousarray(raw)
-        labels = data["labels"].copy() if "labels" in data else None
+    x, labels = load_images(inputs)
     load_ms = (time.perf_counter()-t0)*1000
     options = ort.SessionOptions()
     options.intra_op_num_threads = 1
@@ -137,7 +133,7 @@ def plot(report, out):
     med = [report["runtimes"][n]["batch_latency_median_ms"] for n in names]
     ax.bar(names, med, color=["#2563eb", "#0d9488"][:len(names)])
     ax.set_ylabel("Median batch latency (ms), lower is better")
-    ax.set_title("Untrained synthetic CNN · CPU benchmark" if report["synthetic"] else "ONNX runtime benchmark")
+    ax.set_title("Untrained synthetic CNN, CPU benchmark" if report["synthetic"] else "ONNX runtime benchmark")
     fig.tight_layout()
     fig.savefig(out / "preview.png", dpi=140)
     plt.close(fig)

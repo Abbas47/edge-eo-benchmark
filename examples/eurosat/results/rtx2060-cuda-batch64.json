@@ -1,0 +1,1334 @@
+{
+  "baseline": "eurosat-plain-fp32",
+  "images": 5000,
+  "inputs_sha256": "5da684629d95fe04f882d5fe28304bd976805c592bcb196e04c750761ecd983b",
+  "latency_batch_size": 64,
+  "input_shape": [
+    64,
+    3,
+    64,
+    64
+  ],
+  "threads": 1,
+  "repeats": 200,
+  "warmup": 50,
+  "provider": "CUDAExecutionProvider",
+  "provider_options": {},
+  "device": {
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu": "Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz",
+    "int8_instructions": []
+  },
+  "gpu_before": {
+    "name": "NVIDIA GeForce RTX 2060",
+    "driver_version": "580.178.04",
+    "memory.total": "6144",
+    "clocks.sm": "300",
+    "clocks.mem": "405",
+    "temperature.gpu": "60",
+    "power.draw": "7.65",
+    "power.limit": "[N/A]",
+    "pstate": "P8"
+  },
+  "gpu_after": {
+    "name": "NVIDIA GeForce RTX 2060",
+    "driver_version": "580.178.04",
+    "memory.total": "6144",
+    "clocks.sm": "1905",
+    "clocks.mem": "5000",
+    "temperature.gpu": "69",
+    "power.draw": "53.10",
+    "power.limit": "[N/A]",
+    "pstate": "P3"
+  },
+  "onnxruntime": "1.32.0",
+  "numpy": "2.6.0",
+  "models": {
+    "eurosat-plain-fp32": {
+      "sha256": "5c3390e4dce9430d8a4829be4533d9b2f6ae23bddc5176d4a1fc8b0c7ae047c1",
+      "size_bytes": 1196363,
+      "accuracy": 0.9674,
+      "accuracy_change_vs_baseline": 0.0,
+      "accuracy_change_95_percent_interval": [
+        0.0,
+        0.0
+      ],
+      "same_prediction_as_baseline": 1.0,
+      "recall_by_class": [
+        0.97,
+        0.994,
+        0.95,
+        0.966,
+        0.986,
+        0.964,
+        0.916,
+        0.988,
+        0.948,
+        0.992
+      ],
+      "confusion_rows_true_columns_predicted": [
+        [
+          485,
+          0,
+          1,
+          1,
+          0,
+          5,
+          6,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          497,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          3,
+          1,
+          475,
+          1,
+          1,
+          9,
+          8,
+          2,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          1,
+          483,
+          4,
+          0,
+          2,
+          0,
+          4,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          493,
+          0,
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          4,
+          2,
+          8,
+          0,
+          0,
+          482,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          10,
+          1,
+          26,
+          0,
+          2,
+          3,
+          458,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          3,
+          0,
+          2,
+          0,
+          0,
+          494,
+          0,
+          0
+        ],
+        [
+          10,
+          2,
+          0,
+          10,
+          1,
+          2,
+          0,
+          0,
+          474,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          496
+        ]
+      ],
+      "latency_ms_median": 2.5959695,
+      "latency_ms_p95": 2.65000165,
+      "speedup_vs_baseline": 1.0,
+      "images_per_second": 24653.602440244387,
+      "session_memory_bytes": 467505152,
+      "gpu_memory_bytes": 245366784,
+      "start_and_first_run_seconds": 0.01674167500459589,
+      "operations_by_provider": {
+        "CUDAExecutionProvider": 18
+      },
+      "session_providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ]
+    },
+    "eurosat-plain-int8": {
+      "sha256": "0cfd786d0c29e40fc3b9dd8c464902147d2a2d109ff44b8f00993ed80ef9b162",
+      "size_bytes": 327220,
+      "accuracy": 0.9666,
+      "accuracy_change_vs_baseline": -0.0008,
+      "accuracy_change_95_percent_interval": [
+        -0.002157746764017503,
+        0.0005577467640175026
+      ],
+      "same_prediction_as_baseline": 0.9974,
+      "recall_by_class": [
+        0.97,
+        0.992,
+        0.952,
+        0.964,
+        0.984,
+        0.966,
+        0.918,
+        0.986,
+        0.942,
+        0.992
+      ],
+      "confusion_rows_true_columns_predicted": [
+        [
+          485,
+          0,
+          1,
+          1,
+          0,
+          4,
+          6,
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          496,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          476,
+          1,
+          1,
+          9,
+          8,
+          2,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          1,
+          482,
+          4,
+          0,
+          2,
+          0,
+          5,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          492,
+          0,
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          2,
+          7,
+          0,
+          0,
+          483,
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          10,
+          1,
+          25,
+          0,
+          2,
+          3,
+          459,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          3,
+          0,
+          2,
+          0,
+          0,
+          493,
+          0,
+          0
+        ],
+        [
+          11,
+          2,
+          0,
+          10,
+          1,
+          4,
+          0,
+          0,
+          471,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          496
+        ]
+      ],
+      "latency_ms_median": 2.8518965,
+      "latency_ms_p95": 2.91065955,
+      "speedup_vs_baseline": 0.9102607685797853,
+      "images_per_second": 22441.20710551733,
+      "session_memory_bytes": 468787200,
+      "gpu_memory_bytes": 247463936,
+      "start_and_first_run_seconds": 0.014046088006580248,
+      "operations_by_provider": {
+        "CUDAExecutionProvider": 47,
+        "CPUExecutionProvider": 8
+      },
+      "session_providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ]
+    },
+    "eurosat-plain-int8-trt": {
+      "sha256": "55bd7fd617c83b295eb5183571f0e4882b608291ff9cdf906729499a0fd3f41e",
+      "size_bytes": 330691,
+      "accuracy": 0.9674,
+      "accuracy_change_vs_baseline": 0.0,
+      "accuracy_change_95_percent_interval": [
+        -0.001466729695615385,
+        0.001466729695615385
+      ],
+      "same_prediction_as_baseline": 0.9968,
+      "recall_by_class": [
+        0.972,
+        0.992,
+        0.952,
+        0.966,
+        0.982,
+        0.966,
+        0.92,
+        0.988,
+        0.946,
+        0.99
+      ],
+      "confusion_rows_true_columns_predicted": [
+        [
+          486,
+          0,
+          1,
+          1,
+          0,
+          4,
+          6,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          496,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          3,
+          1,
+          476,
+          1,
+          0,
+          9,
+          8,
+          2,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          1,
+          483,
+          4,
+          0,
+          2,
+          0,
+          4,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          6,
+          491,
+          0,
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          2,
+          7,
+          0,
+          0,
+          483,
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          10,
+          1,
+          24,
+          0,
+          2,
+          2,
+          460,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          3,
+          0,
+          2,
+          0,
+          0,
+          494,
+          0,
+          0
+        ],
+        [
+          10,
+          2,
+          0,
+          10,
+          1,
+          3,
+          0,
+          0,
+          473,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          495
+        ]
+      ],
+      "latency_ms_median": 3.8283875,
+      "latency_ms_p95": 3.9050309999999997,
+      "speedup_vs_baseline": 0.6780843109533713,
+      "images_per_second": 16717.22102321147,
+      "session_memory_bytes": 471117824,
+      "gpu_memory_bytes": 247463936,
+      "start_and_first_run_seconds": 0.016474452990223654,
+      "operations_by_provider": {
+        "CUDAExecutionProvider": 68,
+        "CPUExecutionProvider": 8
+      },
+      "session_providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ]
+    },
+    "eurosat-plain-int8-trt-minmax": {
+      "sha256": "7b2d9d1baa60289287602cc8bea219c17e69dd1e6cb86bda24b550a66ba7922e",
+      "size_bytes": 330691,
+      "accuracy": 0.9676,
+      "accuracy_change_vs_baseline": 0.0002,
+      "accuracy_change_95_percent_interval": [
+        -0.0019109773251269183,
+        0.0023109773251269185
+      ],
+      "same_prediction_as_baseline": 0.994,
+      "recall_by_class": [
+        0.968,
+        0.99,
+        0.95,
+        0.968,
+        0.986,
+        0.968,
+        0.924,
+        0.99,
+        0.942,
+        0.99
+      ],
+      "confusion_rows_true_columns_predicted": [
+        [
+          484,
+          0,
+          1,
+          1,
+          0,
+          4,
+          7,
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          495,
+          1,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          475,
+          1,
+          0,
+          9,
+          10,
+          2,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          484,
+          4,
+          0,
+          2,
+          0,
+          4,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          493,
+          0,
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          1,
+          7,
+          0,
+          0,
+          484,
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          10,
+          1,
+          22,
+          0,
+          2,
+          3,
+          462,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          2,
+          0,
+          0,
+          495,
+          0,
+          0
+        ],
+        [
+          10,
+          2,
+          0,
+          11,
+          2,
+          3,
+          0,
+          0,
+          471,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          495
+        ]
+      ],
+      "latency_ms_median": 3.8222389999999997,
+      "latency_ms_p95": 3.8952740500000003,
+      "speedup_vs_baseline": 0.6791750855977348,
+      "images_per_second": 16744.112547645505,
+      "session_memory_bytes": 471064576,
+      "gpu_memory_bytes": 247463936,
+      "start_and_first_run_seconds": 0.01651649699488189,
+      "operations_by_provider": {
+        "CUDAExecutionProvider": 68,
+        "CPUExecutionProvider": 8
+      },
+      "session_providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ]
+    },
+    "eurosat-separable-fp32": {
+      "sha256": "704c3e14c89b165081a80089b8017059189803d213a45c76c2ee73041bf23949",
+      "size_bytes": 368969,
+      "accuracy": 0.9644,
+      "accuracy_change_vs_baseline": -0.003,
+      "accuracy_change_95_percent_interval": [
+        -0.0076869005878085345,
+        0.0016869005878085343
+      ],
+      "same_prediction_as_baseline": 0.9684,
+      "recall_by_class": [
+        0.964,
+        0.988,
+        0.956,
+        0.98,
+        0.984,
+        0.954,
+        0.914,
+        0.98,
+        0.93,
+        0.994
+      ],
+      "confusion_rows_true_columns_predicted": [
+        [
+          482,
+          2,
+          2,
+          1,
+          0,
+          4,
+          6,
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          494,
+          2,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          4,
+          0,
+          478,
+          0,
+          2,
+          5,
+          10,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          490,
+          3,
+          0,
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          3,
+          492,
+          0,
+          3,
+          1,
+          0,
+          0
+        ],
+        [
+          7,
+          2,
+          10,
+          0,
+          0,
+          477,
+          1,
+          0,
+          3,
+          0
+        ],
+        [
+          18,
+          0,
+          23,
+          0,
+          0,
+          1,
+          457,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          7,
+          0,
+          0,
+          490,
+          0,
+          0
+        ],
+        [
+          13,
+          1,
+          2,
+          15,
+          2,
+          2,
+          0,
+          0,
+          465,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          497
+        ]
+      ],
+      "latency_ms_median": 3.610287,
+      "latency_ms_p95": 3.6735344,
+      "speedup_vs_baseline": 0.7190479593450603,
+      "images_per_second": 17727.122525162125,
+      "session_memory_bytes": 469307392,
+      "gpu_memory_bytes": 197132288,
+      "start_and_first_run_seconds": 0.012390136005706154,
+      "operations_by_provider": {
+        "CUDAExecutionProvider": 30
+      },
+      "session_providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ]
+    },
+    "eurosat-separable-int8": {
+      "sha256": "b1db201bba795b9f625247e926207a6851f66983e09cdda787a88404a232ff16",
+      "size_bytes": 145854,
+      "accuracy": 0.9636,
+      "accuracy_change_vs_baseline": -0.0038,
+      "accuracy_change_95_percent_interval": [
+        -0.008583810349418129,
+        0.0009838103494181284
+      ],
+      "same_prediction_as_baseline": 0.9678,
+      "recall_by_class": [
+        0.966,
+        0.994,
+        0.952,
+        0.978,
+        0.984,
+        0.958,
+        0.914,
+        0.98,
+        0.92,
+        0.99
+      ],
+      "confusion_rows_true_columns_predicted": [
+        [
+          483,
+          3,
+          3,
+          1,
+          0,
+          3,
+          6,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          497,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          476,
+          0,
+          3,
+          5,
+          12,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          489,
+          3,
+          0,
+          2,
+          1,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          4,
+          492,
+          0,
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          4,
+          3,
+          11,
+          0,
+          0,
+          479,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          16,
+          0,
+          24,
+          1,
+          0,
+          1,
+          457,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          7,
+          0,
+          0,
+          490,
+          0,
+          0
+        ],
+        [
+          15,
+          1,
+          3,
+          17,
+          2,
+          2,
+          0,
+          0,
+          460,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          495
+        ]
+      ],
+      "latency_ms_median": 4.125332,
+      "latency_ms_p95": 4.2083284999999995,
+      "speedup_vs_baseline": 0.6292752922673859,
+      "images_per_second": 15513.902881028725,
+      "session_memory_bytes": 473026560,
+      "gpu_memory_bytes": 264241152,
+      "start_and_first_run_seconds": 0.015775316991494037,
+      "operations_by_provider": {
+        "CUDAExecutionProvider": 77,
+        "CPUExecutionProvider": 14
+      },
+      "session_providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ]
+    },
+    "eurosat-separable-int8-trt": {
+      "sha256": "19913b3e43ce01500a5d82967415f18e153fde8310cb5921b70fdf1bfb3aa982",
+      "size_bytes": 149943,
+      "accuracy": 0.9648,
+      "accuracy_change_vs_baseline": -0.0026,
+      "accuracy_change_95_percent_interval": [
+        -0.007416437496407484,
+        0.0022164374964074845
+      ],
+      "same_prediction_as_baseline": 0.9668,
+      "recall_by_class": [
+        0.962,
+        0.994,
+        0.958,
+        0.982,
+        0.986,
+        0.952,
+        0.918,
+        0.984,
+        0.928,
+        0.984
+      ],
+      "confusion_rows_true_columns_predicted": [
+        [
+          481,
+          3,
+          4,
+          1,
+          0,
+          3,
+          7,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          497,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          479,
+          0,
+          2,
+          5,
+          9,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          491,
+          2,
+          0,
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          4,
+          493,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          5,
+          3,
+          13,
+          0,
+          0,
+          476,
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          16,
+          0,
+          23,
+          0,
+          0,
+          1,
+          459,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          5,
+          0,
+          0,
+          492,
+          0,
+          0
+        ],
+        [
+          14,
+          1,
+          3,
+          14,
+          2,
+          2,
+          0,
+          0,
+          464,
+          0
+        ],
+        [
+          3,
+          1,
+          2,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          492
+        ]
+      ],
+      "latency_ms_median": 6.451531,
+      "latency_ms_p95": 6.532688,
+      "speedup_vs_baseline": 0.4023803807189332,
+      "images_per_second": 9920.125935998758,
+      "session_memory_bytes": 475471872,
+      "gpu_memory_bytes": 264241152,
+      "start_and_first_run_seconds": 0.022041044998331927,
+      "operations_by_provider": {
+        "CUDAExecutionProvider": 116,
+        "CPUExecutionProvider": 14
+      },
+      "session_providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ]
+    },
+    "eurosat-separable-int8-trt-minmax": {
+      "sha256": "f05e8e75cd547319903315e6c5110f0c927c4e0ff7e7c6c03543d9120ebd52b5",
+      "size_bytes": 149943,
+      "accuracy": 0.9414,
+      "accuracy_change_vs_baseline": -0.026,
+      "accuracy_change_95_percent_interval": [
+        -0.03230401329947835,
+        -0.019695986700521643
+      ],
+      "same_prediction_as_baseline": 0.9452,
+      "recall_by_class": [
+        0.944,
+        0.996,
+        0.96,
+        0.974,
+        0.986,
+        0.942,
+        0.93,
+        0.988,
+        0.892,
+        0.802
+      ],
+      "confusion_rows_true_columns_predicted": [
+        [
+          472,
+          3,
+          5,
+          1,
+          0,
+          5,
+          13,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          498,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          480,
+          1,
+          2,
+          4,
+          12,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          487,
+          4,
+          0,
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          3,
+          493,
+          0,
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          4,
+          6,
+          17,
+          0,
+          0,
+          471,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          10,
+          0,
+          22,
+          0,
+          1,
+          0,
+          465,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          494,
+          0,
+          0
+        ],
+        [
+          18,
+          4,
+          4,
+          21,
+          2,
+          1,
+          3,
+          0,
+          446,
+          1
+        ],
+        [
+          6,
+          63,
+          14,
+          0,
+          0,
+          15,
+          0,
+          0,
+          1,
+          401
+        ]
+      ],
+      "latency_ms_median": 6.457440500000001,
+      "latency_ms_p95": 6.546512499999999,
+      "speedup_vs_baseline": 0.40201214397562,
+      "images_per_second": 9911.047573725224,
+      "session_memory_bytes": 475467776,
+      "gpu_memory_bytes": 264241152,
+      "start_and_first_run_seconds": 0.02199088800989557,
+      "operations_by_provider": {
+        "CUDAExecutionProvider": 116,
+        "CPUExecutionProvider": 14
+      },
+      "session_providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ]
+    }
+  },
+  "failed_models": {},
+  "limitations": [
+    "Timing covers session.run only: no sensor readout, tiling, scaling or disk access",
+    "GPU timing includes copying the input to the GPU and the result back",
+    "GPU memory is the whole process, including the CUDA context",
+    "Results apply to this machine; INT8 speed depends strongly on the processor"
+  ]
+}

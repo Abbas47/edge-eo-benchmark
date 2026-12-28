@@ -9,3 +9,6 @@ dist/
 demo-output/
 run-output/
 data/
+gpu-work/
+gpu-results/
+gpu-results.tar.gz

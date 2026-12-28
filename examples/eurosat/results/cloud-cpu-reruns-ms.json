@@ -1,0 +1,32 @@
+{
+  "run_1": {
+    "eurosat-plain-fp32": 0.725,
+    "eurosat-plain-int8": 0.426,
+    "eurosat-plain-int8-trt": 0.535,
+    "eurosat-plain-int8-trt-minmax": 0.531,
+    "eurosat-separable-fp32": 0.33,
+    "eurosat-separable-int8": 0.449,
+    "eurosat-separable-int8-trt": 0.696,
+    "eurosat-separable-int8-trt-minmax": 0.678
+  },
+  "run_2": {
+    "eurosat-plain-fp32": 0.717,
+    "eurosat-plain-int8": 0.425,
+    "eurosat-plain-int8-trt": 0.531,
+    "eurosat-plain-int8-trt-minmax": 0.529,
+    "eurosat-separable-fp32": 0.324,
+    "eurosat-separable-int8": 0.451,
+    "eurosat-separable-int8-trt": 0.7,
+    "eurosat-separable-int8-trt-minmax": 0.676
+  },
+  "run_3": {
+    "eurosat-plain-fp32": 0.574,
+    "eurosat-plain-int8": 0.365,
+    "eurosat-plain-int8-trt": 0.44,
+    "eurosat-plain-int8-trt-minmax": 0.443,
+    "eurosat-separable-fp32": 0.278,
+    "eurosat-separable-int8": 0.388,
+    "eurosat-separable-int8-trt": 0.566,
+    "eurosat-separable-int8-trt-minmax": 0.565
+  }
+}

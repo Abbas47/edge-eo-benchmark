@@ -1,1 +1,1 @@
-"""Reproducible runtime measurement; demo model is untrained."""
+"""Reproducible comparison of ONNX classifiers for edge deployment."""

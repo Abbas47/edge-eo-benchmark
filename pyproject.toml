@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "edge-eo-benchmark"
-version = "0.1.0"
-description = "Edge eo benchmark portfolio reference implementation"
+version = "0.2.0"
+description = "Accuracy, latency, size and memory comparison of ONNX Earth observation classifiers"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
