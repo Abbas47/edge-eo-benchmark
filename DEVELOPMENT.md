@@ -1,18 +1,15 @@
-# Development and provenance
+# Development notes
 
-This is a new portfolio reference implementation prepared with AI assistance.
-It is not a release of former-employer software. The demo fixtures are
-generated deterministically and are explicitly synthetic.
+This is separate from the software I worked on at previous employers.
 
-Install with `python -m pip install -e '.[dev]'`, then run `python -m pytest -q`.
-Run `python -m edge_bench --help` for commands. Output directories must be fresh.
+The demo network is simulated and untrained. The land-cover models were trained for this repository on
+public EuroSAT images and measured on two CPUs and a laptop RTX 2060.
 
-The land-cover models were trained for this repository on public EuroSAT images.
-They were measured on two CPUs and a laptop RTX 2060. Not done yet: measurements on
-a Jetson or other edge hardware, energy use, and tests on whole scenes or on regions
-absent from the training data.
+Still to do: a Jetson or other edge board, energy use, whole scenes, and regions that are not in the
+training data.
 
-GitHub Actions runs the tests and synthetic demo; see the README badge and Actions
-tab for current results. Docker packaging is provided, but the container has not
-been locally built or executed.
-Code is MIT; external datasets and model weights retain their own licenses.
+To work on it, install with `python -m pip install -e '.[dev]'` and run `python -m pytest -q`.
+`python -m edge_bench --help` lists the commands. Each run needs a new output folder.
+
+There is a Dockerfile, but I have not built or run the container yet.
+The code is MIT. Data and model weights from others keep their own licences.

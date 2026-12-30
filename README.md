@@ -63,11 +63,11 @@ python -m edge_bench run --model data/model.onnx \
   --warmup 5 --repeats 50 --output run-output
 ```
 
-Classification accuracy is reported only when valid labels accompany `[N,C]` scores. No accuracy is fabricated for the synthetic model. The runtime runner can emit other single output tensors, but segmentation/detection task metrics are not implemented.
+Accuracy is reported only if you give labels and the model returns `[N,C]` scores. The untrained demo network has no accuracy. Other single outputs run too, but there are no metrics for segmentation or detection.
 
-## Accelerator extension
+## GPUs and other accelerators
 
-The default `onnxruntime` package is a CPU build. On an appropriate machine, install a compatible ONNX Runtime build and accelerator dependencies following [ONNX Runtime execution-provider documentation](https://onnxruntime.ai/docs/execution-providers/). Pass the exact installed provider name with `--provider`. Unavailable providers fail explicitly. With `run`, a configured accelerator does not prove every node was offloaded; `compare` reports the actual placement.
+The default `onnxruntime` package is a CPU build. For a GPU, install the matching ONNX Runtime build ([list of providers](https://onnxruntime.ai/docs/execution-providers/)) and pass the provider's name with `--provider`. If it is not installed, the run stops. `run` does not tell you whether every operation ran on the GPU; `compare` does.
 
 On a Linux desktop or laptop with an NVIDIA GPU, `bash scripts/run_gpu_benchmark.sh` installs matching CUDA and TensorRT libraries in a local folder and compares CPU, CUDA, TensorRT and TensorRT with FP16. The report records how many operations ran on each provider, because ONNX Runtime can fall back to the CPU without stopping.
 
@@ -80,17 +80,12 @@ python -m edge_bench compare --output jetson-output \
   --inputs examples/eurosat/sample-200.npz
 ```
 
-This has not been run on a Jetson yet. Record the power mode, clocks, temperature and JetPack version with the result, and measure GPU memory and power separately. Energy measurement and a C++ runner are future extensions.
+This has not been run on a Jetson yet. Record the power mode, clocks, temperature and JetPack version with the result, and measure GPU memory and power separately. I have not measured energy or written a C++ version.
 
 ## Reproducibility and limits
 
-`report.json` records model/input checksums, OS, NumPy/ORT versions, available session providers, raw timing samples and numerical error. `predictions.npy` contains actual scores. The committed reports come from two CPUs and one laptop GPU; they cannot predict performance on a Jetson or spacecraft hardware.
+`report.json` records model/input checksums, OS, NumPy/ORT versions, available session providers, raw timing samples and numerical error. `predictions.npy` holds the scores. The reports here come from two CPUs and one laptop GPU, so they say little about a Jetson or flight computer.
 
 Disk loading and image preprocessing are outside warmed inference timing. `session.run` includes CPU input/output handling. This is not sensor-to-result latency. CPU model/hardware identification may be incomplete in a container. Tests check convolution against NumPy, INT8 conversion, accuracy on real images, and rejection of missing providers and labels.
 
-See [development and provenance](DEVELOPMENT.md). Code, generated demo and the trained models: MIT. `examples/eurosat/sample-200.npz` holds 200 images from [EuroSAT](https://github.com/phelber/EuroSAT) (Helber and others, 2019, MIT licence), which contain modified Copernicus Sentinel data. Third-party model weights require separate provenance and licensing.
-
-## Verification
-
-The workflow above runs tests and the synthetic demo on Python 3.11 and 3.12;
-check the badge or Actions tab for the current result.
+See [development and provenance](DEVELOPMENT.md). Code, generated demo and the trained models: MIT. `examples/eurosat/sample-200.npz` holds 200 images from [EuroSAT](https://github.com/phelber/EuroSAT) (Helber and others, 2019, MIT licence), which contain modified Copernicus Sentinel data. Weights from other people keep their own licence.
